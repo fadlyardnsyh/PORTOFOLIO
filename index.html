@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — FADLI</title>
+  <meta name="description"
+    content="Professional portfolio of an Urban and Regional Planning graduate combining GIS analysis, statistics, and AI to solve spatial problems." />
+  <meta name="keywords" content="GIS, QGIS, ArcGIS, Urban Planning, Spatial Analysis, Statistics, AI, Portfolio" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="#hero" class="navbar__logo" aria-label="Kembali ke atas">
+        <span class="navbar__logo-bracket">&lt;</span>
+        <span class="navbar__logo-text">Fadli</span>
+        <span class="navbar__logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="navbar__nav" id="navMenu" role="navigation" aria-label="Main navigation">
+        <a href="#about" class="navbar__link" data-section="about" data-i18n="nav_about">About</a>
+        <a href="#skills" class="navbar__link" data-section="skills" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" class="navbar__link" data-section="projects" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" class="navbar__link" data-section="contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Language Toggle -->
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language" title="Switch language">
+        <svg class="lang-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span class="lang-toggle__label" id="langLabel">EN</span>
+      </button>
+
+      <a href="assets/cv/cv-fadli.pdf" download class="btn btn--ghost btn--sm navbar__cta" id="navCta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span data-i18n="download_cv">Download CV</span>
+      </a>
+
+      <button class="navbar__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"
+        aria-controls="navMenu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+      <!-- Close button -->
+      <button class="mobile-overlay__close" id="mobileClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <nav class="mobile-nav" role="navigation">
+        <a href="#about" class="mobile-nav__link" data-i18n="nav_about">About</a>
+        <a href="#skills" class="mobile-nav__link" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" class="mobile-nav__link" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" class="mobile-nav__link" data-i18n="nav_contact">Contact</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Switch language">
+          <svg class="lang-toggle__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span class="lang-toggle__label" id="langLabelMobile">EN</span>
+        </button>
+        <a href="assets/cv/cv-fadli.pdf" download class="btn btn--primary mobile-nav__cta"
+          data-i18n="download_cv">Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="particleCanvas" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <div class="hero__badge reveal-up" style="--delay: 0ms">
+          <span class="dot"></span>
+          <span data-i18n="hero_badge">Urban & Regional Planning</span>
+        </div>
+        <h1 class="hero__title reveal-up" style="--delay: 120ms">
+          <span data-i18n="hero_title_1">Data Analysis</span><br />
+          <span class="hero__title-accent" data-i18n="hero_title_2">GIS Enthusiast.</span>
+        </h1>
+        <p class="hero__subtitle reveal-up" style="--delay: 240ms" data-i18n="hero_subtitle">
+          Fresh Graduate in Urban and Regional Planning, specializing in WebGIS, Remote Sensing, and Spatial
+          Data Analytics.
+        </p>
+        <div class="hero__cta reveal-up" style="--delay: 360ms">
+          <a href="#projects" class="btn btn--primary" id="heroProjectsBtn">
+            <span data-i18n="hero_cta_projects">View Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+          <a href="assets/cv/cv-fadli.pdf" download class="btn btn--ghost" id="heroCvBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="download_cv">Download CV</span>
+          </a>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="Scroll down">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         ABOUT SECTION
+    ═══════════════════════════════════════════════ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__image-wrapper reveal-left">
+            <div class="about__image-ring">
+              <img src="assets/img/profile.jpg" alt="Profile photo" class="about__image" id="profileImg" />
+            </div>
+            <div class="about__image-glow" aria-hidden="true"></div>
+          </div>
+
+          <div class="about__content reveal-right">
+            <span class="section-tag" data-i18n="about_tag">About Me</span>
+            <h2 class="section-title"><span data-i18n="about_title_1">Urban & Regional Planner</span><br /><span
+                class="accent" data-i18n="about_title_2">Spatial Data Analyst.</span></h2>
+
+            <p class="about__text" data-i18n="about_text_1">
+              I am an Urban and Regional Planning graduate from Muhammadiyah University of Bulukumba (GPA 3.56). My
+              academic and professional interests focus on environmental, urban, and regional analysis utilizing GIS and
+              remote sensing.
+            </p>
+
+            <p class="about__text" data-i18n="about_text_2">
+              I am passionate about integrating emerging technologies, particularly AI and programming, into spatial
+              analysis. My goal is to leverage spatial data to provide accurate insights and support data-driven
+              decision-making in urban planning.
+            </p>
+
+          </div>
+          <div class="about__meta">
+            <div class="about__meta-item">
+              <span class="about__meta-icon">🎓</span>
+              <div>
+                <span class="about__meta-label" data-i18n="meta_university">University</span>
+                <span class="about__meta-value">Universitas Muhammadiyah Bulukumba · 2025</span>
+              </div>
+            </div>
+            <div class="about__meta-item">
+              <span class="about__meta-icon">📍</span>
+              <div>
+                <span class="about__meta-label" data-i18n="meta_location">Location</span>
+                <span class="about__meta-value">Bulukumba, Sulawesi Selatan</span>
+              </div>
+            </div>
+            <div class="about__meta-item">
+              <span class="about__meta-icon">💼</span>
+              <div>
+                <span class="about__meta-label" data-i18n="meta_status">Status</span>
+                <span class="about__meta-value about__meta-open">Fresh Graduate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SKILLS SECTION
+    ═══════════════════════════════════════════════ -->
+    <section class="skills section section--alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag" data-i18n="skills_tag">Technical Expertise</span>
+          <h2 class="section-title"><span data-i18n="skills_title_1">Tools I use to analyze</span><br /><span
+              class="accent" data-i18n="skills_title_2">the world.</span></h2>
+        </div>
+
+        <div class="skills__cards">
+          <!-- Card 1: GIS & Remote Sensing -->
+          <div class="skill-category-card reveal-up" style="--delay: 0ms">
+            <div class="skill-category-card__header">
+              <div class="skill-category-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3 class="skill-category-card__title">GIS &amp; Remote Sensing</h3>
+            </div>
+            <div class="skill-category-card__tags">
+              <span class="skill-tag">ArcMap</span>
+              <span class="skill-tag">ArcGIS Pro</span>
+              <span class="skill-tag">ENVI</span>
+              <span class="skill-tag">QGIS</span>
+              <span class="skill-tag">GWR4</span>
+              <span class="skill-tag">Earth Engine</span>
+              <span class="skill-tag">Google Collab</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Creative Tools -->
+          <div class="skill-category-card reveal-up" style="--delay: 150ms">
+            <div class="skill-category-card__header">
+              <div class="skill-category-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  <path d="M2 2l7.586 7.586" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </div>
+              <h3 class="skill-category-card__title">Creative Tools</h3>
+            </div>
+            <div class="skill-category-card__tags">
+              <span class="skill-tag">Affinity by Canva</span>
+              <span class="skill-tag">Corel Draw</span>
+              <span class="skill-tag">Canva</span>
+              <span class="skill-tag">Photoshop</span>
+              <span class="skill-tag">CapCut</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         PROJECTS SECTION
+    ═══════════════════════════════════════════════ -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag" data-i18n="projects_tag">Projects & Case Studies</span>
+          <h2 class="section-title"><span data-i18n="projects_title_1">Featured</span><br /><span class="accent"
+              data-i18n="projects_title_2">Projects.</span></h2>
+        </div>
+
+        <!-- Projects content wrapper (relative container for overlay) -->
+        <div class="projects__content">
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs reveal-up" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab filter-tab--active" data-filter="all" role="tab" aria-selected="true"
+              data-i18n="filter_all">All</button>
+            <button class="filter-tab" data-filter="gis" role="tab" aria-selected="false" data-i18n="filter_gis">GIS
+              Mapping</button>
+            <button class="filter-tab" data-filter="statistik" role="tab" aria-selected="false"
+              data-i18n="filter_stats">Statistics</button>
+            <button class="filter-tab" data-filter="perencanaan" role="tab" aria-selected="false"
+              data-i18n="filter_planning">Planning</button>
+            <button class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI</button>
+          </div>
+
+          <!-- Project Cards Grid -->
+          <div class="projects__grid" id="projectGrid">
+
+            <article class="project-card reveal-up" data-category="gis statistik" style="--delay: 0ms" tabindex="0"
+              role="button" aria-label="Buka detail proyek: Analisis Spasial Kepadatan Penduduk">
+              <div class="project-card__thumb">
+                <img src="assets/img/projects/project-1.jpg" alt="Peta analisis kepadatan penduduk"
+                  class="project-card__img" onerror="this.src='assets/img/projects/placeholder.svg'" />
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Lihat Detail →</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Analisis Spasial Kepadatan Penduduk Terhadap Fasilitas Kesehatan</h3>
+                <p class="project-card__desc">Memetakan ketimpangan akses layanan kesehatan berdasarkan kepadatan
+                  penduduk
+                  di tingkat kelurahan menggunakan analisis buffer dan nearest facility.</p>
+                <div class="project-card__tags">
+                  <span class="tag">QGIS</span>
+                  <span class="tag">Analisis Spasial</span>
+                  <span class="tag">GIS</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-up" data-category="statistik perencanaan" style="--delay: 100ms"
+              tabindex="0" role="button" aria-label="Buka detail proyek: Pemodelan Regresi Penggunaan Lahan">
+              <div class="project-card__thumb">
+                <img src="assets/img/projects/project-2.jpg" alt="Grafik regresi penggunaan lahan"
+                  class="project-card__img" onerror="this.src='assets/img/projects/placeholder.svg'" />
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Lihat Detail →</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Pemodelan Regresi Perubahan Penggunaan Lahan</h3>
+                <p class="project-card__desc">Mengidentifikasi faktor-faktor yang mempengaruhi konversi lahan pertanian
+                  ke
+                  permukiman dengan model regresi logistik biner berbasis data spasial.</p>
+                <div class="project-card__tags">
+                  <span class="tag">R Studio</span>
+                  <span class="tag">Statistik</span>
+                  <span class="tag">Perencanaan</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-up" data-category="gis perencanaan" style="--delay: 200ms" tabindex="0"
+              role="button" aria-label="Buka detail proyek: Evaluasi Kesesuaian Lahan">
+              <div class="project-card__thumb">
+                <img src="assets/img/projects/project-3.jpg" alt="Peta kesesuaian lahan" class="project-card__img"
+                  onerror="this.src='assets/img/projects/placeholder.svg'" />
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Lihat Detail →</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Evaluasi Kesesuaian Lahan Permukiman Berbasis Multi-Kriteria</h3>
+                <p class="project-card__desc">Analisis Multi-Criteria Evaluation (MCE) menggunakan weighted overlay
+                  untuk
+                  menentukan zona prioritas pengembangan permukiman baru yang berkelanjutan.</p>
+                <div class="project-card__tags">
+                  <span class="tag">ArcGIS</span>
+                  <span class="tag">MCE</span>
+                  <span class="tag">Perencanaan</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-up" data-category="ai gis" style="--delay: 300ms" tabindex="0"
+              role="button" aria-label="Buka detail proyek: AI-Assisted Urban Planning Report">
+              <div class="project-card__thumb">
+                <img src="assets/img/projects/project-4.jpg" alt="Visualisasi laporan perencanaan berbasis AI"
+                  class="project-card__img" onerror="this.src='assets/img/projects/placeholder.svg'" />
+                <div class="project-card__overlay">
+                  <span class="project-card__view">Lihat Detail →</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">AI-Assisted Urban Planning Report &amp; Visualization</h3>
+                <p class="project-card__desc">Memanfaatkan ChatGPT dan Midjourney untuk mempercepat proses penyusunan
+                  laporan analisis kawasan dan menghasilkan visualisasi skenario perencanaan masa depan.</p>
+                <div class="project-card__tags">
+                  <span class="tag">ChatGPT</span>
+                  <span class="tag">Midjourney</span>
+                  <span class="tag">AI</span>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- /projects__grid -->
+
+          <!-- No results message -->
+          <div class="projects__empty" id="noProjects" style="display:none">
+            <p data-i18n="no_projects">No projects found for this category.</p>
+          </div>
+
+          <!-- Lock Overlay -->
+          <div class="projects__lock-overlay" id="projectsLock">
+            <div class="projects__lock-content">
+              <svg class="projects__lock-icon" width="56" height="56" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <h3 class="projects__lock-title" data-i18n="lock_title">Case Studies in Development</h3>
+              <p class="projects__lock-subtitle" data-i18n="lock_subtitle">Coming Soon. Currently crafting the details.
+              </p>
+            </div>
+          </div>
+
+        </div><!-- /projects__content -->
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         CONTACT SECTION
+    ═══════════════════════════════════════════════ -->
+    <section class="contact section section--alt" id="contact">
+      <div class="container">
+        <div class="contact__wrapper reveal-up">
+          <div class="contact__glow" aria-hidden="true"></div>
+          <span class="section-tag" data-i18n="contact_tag">Contact</span>
+          <h2 class="section-title contact__title" data-i18n="contact_title">Ready to Collaborate?</h2>
+          <p class="contact__subtitle" data-i18n="contact_subtitle">
+            I'm open to job opportunities, freelance projects, or just chatting about data and spatial planning. Let's
+            connect!
+          </p>
+          <div class="contact__cta">
+            <a href="assets/cv/cv-fadli.pdf" download class="btn btn--primary btn--lg" id="contactCvBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="download_my_cv">Download My CV</span>
+            </a>
+            <a href="mailto:fadlyardnsyh@gmail.com" class="btn btn--ghost btn--lg" id="contactEmailBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span data-i18n="send_email">Send Email</span>
+            </a>
+          </div>
+
+          <div class="contact__socials">
+            <a href="https://github.com/fadlyardnsyh" target="_blank" rel="noopener noreferrer" class="social-link"
+              id="githubLink" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GitHub
+            </a>
+            <a href="https://wa.me/6285962885199" target="_blank" rel="noopener noreferrer" class="social-link"
+              id="whatsappLink" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              WhatsApp
+            </a>
+            <a href="https://t.me/MuhAlfatih17" target="_blank" rel="noopener noreferrer" class="social-link"
+              id="telegramLink" aria-label="Telegram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+              Telegram
+            </a>
+            <a href="https://www.instagram.com/fadlikell/" target="_blank" rel="noopener noreferrer" class="social-link"
+              id="instagramLink" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">© 2025 <strong>Fadli Kell</strong> · <span data-i18n="footer_text">Made with ❤️ & Spatial
+          Data</span></p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       SCROLL TO TOP
+  ═══════════════════════════════════════════════ -->
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════
+       SKILL TAG MODAL
+  ═══════════════════════════════════════════════ -->
+  <div class="skill-modal-backdrop" id="skillModalBackdrop" aria-hidden="true">
+    <div class="skill-modal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" id="skillModal">
+      <button class="skill-modal__close" id="skillModalClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="skill-modal__icon" id="skillModalIcon"></div>
+      <h3 class="skill-modal__title" id="skillModalTitle"></h3>
+      <span class="skill-modal__category" id="skillModalCategory"></span>
+      <p class="skill-modal__desc" id="skillModalDesc"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PROJECT MODAL
+  ═══════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="projectModal">
+      <button class="modal__close" id="modalClose" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="modal__image-wrap">
+        <img src="" alt="" class="modal__image" id="modalImage" />
+      </div>
+      <div class="modal__body">
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <div class="modal__section">
+          <div class="modal__section-label">
+            <span>🔍</span> <span data-i18n="modal_problem">Problem</span>
+          </div>
+          <p class="modal__section-text" id="modalProblem"></p>
+        </div>
+        <div class="modal__section">
+          <div class="modal__section-label">
+            <span>⚙️</span> <span data-i18n="modal_method">Method</span>
+          </div>
+          <p class="modal__section-text" id="modalMethod"></p>
+        </div>
+        <div class="modal__section">
+          <div class="modal__section-label">
+            <span>✅</span> <span data-i18n="modal_result">Result</span>
+          </div>
+          <p class="modal__section-text" id="modalResult"></p>
+        </div>
+        <div class="modal__tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
